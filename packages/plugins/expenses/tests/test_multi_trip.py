@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from chatcore.events import ChatRef, User, UserRef
@@ -61,6 +61,8 @@ async def test_multiple_active_and_planned_trips_have_scoped_default(context):
 
 @pytest.mark.asyncio
 async def test_plugin_start_trip_decodes_entities_and_defaults_future_date_to_planned(context):
+    start = date.today() + timedelta(days=60)
+    end = start + timedelta(days=9)
     ledger = MemoryLedgerRepo()
     plugin = ExpensesPlugin(ledger=ledger)
     tool = next(tool for tool in plugin.tools() if tool.name == "start_trip")
@@ -69,20 +71,20 @@ async def test_plugin_start_trip_decodes_entities_and_defaults_future_date_to_pl
         name="Sample &amp;amp; Example trip",
         countries=["China"],
         settle_mode="convert",
-        start_date="2026-12-01",
-        end_date="2026-12-10",
+        start_date=start.isoformat(),
+        end_date=end.isoformat(),
     )
 
     payload = json_payload(result.pending_action.payload)
     assert payload["name"] == "Sample & Example trip"
     assert payload["status"] == "planned"
-    assert payload["start_date"] == "2026-12-01"
-    assert payload["end_date"] == "2026-12-10"
+    assert payload["start_date"] == start.isoformat()
+    assert payload["end_date"] == end.isoformat()
     assert "Plan trip: Sample & Example trip" in result.content
-    assert "2026-12-01 → 2026-12-10" in result.content
+    assert f"{start.isoformat()} → {end.isoformat()}" in result.content
     await ledger.commit(context.chat, "start_trip", payload, actor=context.user.ref)
     stored = await ledger.trip(context.chat, "Sample & Example trip")
-    assert stored["start_date"] == date(2026, 12, 1)
+    assert stored["start_date"] == start
 
 
 @pytest.mark.asyncio
