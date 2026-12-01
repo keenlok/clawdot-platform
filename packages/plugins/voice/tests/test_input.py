@@ -185,3 +185,13 @@ async def test_replied_voice_transcript_is_added_without_losing_typed_request():
     assert result.text == "What did they say?\n\n[voice transcript: heard]"
     await service.aclose()
     await client.aclose()
+
+
+@pytest.mark.parametrize("model", ["scribe_v1", "scribe_v2", "scribe_v3"])
+def test_stt_model_allowlist_accepts_scribe_models(model):
+    assert VoiceSettings(VOICE_STT_MODEL=model).VOICE_STT_MODEL == model
+
+
+def test_stt_model_allowlist_rejects_unknown_models():
+    with pytest.raises(ValueError, match="Unsupported speech transcription model"):
+        VoiceSettings(VOICE_STT_MODEL="scribe_v3_live")

@@ -5,9 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-01
+
 ### Added
 - Skills can reserve an undelivered final tool for a forced answer; voice narration uses this step so step and loop limits can still deliver the requested audio.
-- Optional voice input transcribes addressed Telegram voice notes with ElevenLabs Scribe, supports per-group wake words and per-chat voice settings, and can reply with narration. STT is disabled by default and uses a separate restricted API key and seconds caps.
+- Optional voice input transcribes addressed Telegram voice notes with ElevenLabs Scribe, supports per-group wake words and per-chat voice settings, and can reply with narration. STT is disabled by default and uses a separate restricted API key and seconds caps. `VOICE_STT_MODEL` accepts `scribe_v1`, `scribe_v2` (default) and `scribe_v3`.
 
 ### Security
 - Voice settings are gated and checked again at command/tool execution: DMs require normal DM access, while groups require an administrator or operator.
@@ -707,7 +709,8 @@ to keep the old cap. With skills on, pass the same value to `SkillSettings.tool_
 - Working generic scaffold with CI tests, installed-wheel checks and a pinned container build.
 - CI-gated immutable Git release tags for explicitly pinned downstream applications.
 
-[Unreleased]: https://github.com/keenlok/clawdot-platform/compare/v0.24.2...HEAD
+[Unreleased]: https://github.com/keenlok/clawdot-platform/compare/v0.25.0...HEAD
+[0.25.0]: https://github.com/keenlok/clawdot-platform/compare/v0.24.2...v0.25.0
 [0.24.2]: https://github.com/keenlok/clawdot-platform/compare/v0.24.1...v0.24.2
 [0.24.1]: https://github.com/keenlok/clawdot-platform/compare/v0.24.0...v0.24.1
 [0.24.0]: https://github.com/keenlok/clawdot-platform/compare/v0.23.0...v0.24.0
