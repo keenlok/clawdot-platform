@@ -83,7 +83,7 @@ class VoiceSettings(BaseSettings):
     @field_validator("VOICE_STT_MODEL")
     @classmethod
     def validate_stt_model(cls, value: str) -> str:
-        if value not in {"scribe_v1", "scribe_v2"}:
+        if value not in {"scribe_v1", "scribe_v2", "scribe_v3"}:
             raise ValueError("Unsupported speech transcription model")
         return value
 

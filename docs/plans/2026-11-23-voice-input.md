@@ -125,7 +125,7 @@ These are short and say what to do next. They aren't sent for wake-word misses, 
 | --- | --- | --- |
 | `VOICE_STT_ENABLED` | `false` | Master switch |
 | `VOICE_STT_ELEVENLABS_API_KEY` | empty | Restricted key, speech-to-text only |
-| `VOICE_STT_MODEL` | `scribe_v2` | Validated against an allowlist (`scribe_v1`, `scribe_v2`); check current ids in the ElevenLabs docs |
+| `VOICE_STT_MODEL` | `scribe_v2` | Validated against an allowlist (`scribe_v1`, `scribe_v2`, `scribe_v3`); check current ids in the ElevenLabs docs |
 | `VOICE_STT_MAX_SECONDS_PER_NOTE` | `120` | Longer notes are refused before download |
 | `VOICE_STT_MAX_SECONDS_PER_USER_DAY` | `1800` | Per person |
 | `VOICE_STT_MAX_SECONDS_PER_DAY` | `14400` | Whole bot |
